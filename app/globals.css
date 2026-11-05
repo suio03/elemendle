@@ -109,3 +109,11 @@
 .animate-slide-up-in {
     animation: slideUpIn 300ms ease-in-out forwards;
 }
+.app-background {
+    background-color: #142029;
+    background-image:
+        radial-gradient(circle at 15% 20%, rgba(240, 128, 108, 0.14), transparent 45%),
+        radial-gradient(circle at 85% 80%, rgba(56, 182, 214, 0.14), transparent 45%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='100'%3E%3Cpath d='M28 66L0 50V16L28 0l28 16v34L28 66v34M28 0v0' fill='none' stroke='%23ffffff' stroke-opacity='0.06'/%3E%3Cpath d='M28 34L0 50v34l28 16 28-16V50L28 34' fill='none' stroke='%23ffffff' stroke-opacity='0.04'/%3E%3C/svg%3E");
+    background-size: auto, auto, 56px 100px;
+}

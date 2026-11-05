@@ -55,10 +55,8 @@ export default async function LocaleLayout({
             <body className={inter.className}>
                 <Analytics />
                 <NextIntlClientProvider messages={messages}>
-                    <div className="fixed inset-0 bg-[url('/images/background.png')] bg-fixed bg-cover bg-center bg-no-repeat -z-20" />
+                    <div className="app-background fixed inset-0 -z-20" />
                     <div className="relative min-h-screen">
-                        <div className="absolute inset-0 bg-black/50
-                                -z-10" />
                         {children}
                     </div>
                     <FeedbackWidget />
