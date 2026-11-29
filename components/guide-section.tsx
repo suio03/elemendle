@@ -7,22 +7,47 @@ import Tips from './tips'
 import Faq from './faq'
 import { motion, AnimatePresence } from 'framer-motion'
 
-export function GuideSection() {
+function GuideContent() {
+    return (
+        <>
+            <HowToPlay />
+            <Features />
+            <Tips />
+            <Faq />
+        </>
+    )
+}
+
+// alwaysVisible keeps the guide in the server HTML so crawlers see real page content;
+// the header help button then scrolls to it instead of toggling it.
+export function GuideSection({ alwaysVisible = false }: { alwaysVisible?: boolean }) {
     const { isGuideVisible } = useGameGuide()
     const guideRef = useRef<HTMLDivElement | null>(null)
+    const previousVisibleRef = useRef(isGuideVisible)
 
     useEffect(() => {
-        if (!isGuideVisible || !guideRef.current) return
+        const toggled = previousVisibleRef.current !== isGuideVisible
+        previousVisibleRef.current = isGuideVisible
+        const shouldScroll = alwaysVisible ? toggled : isGuideVisible
+        if (!shouldScroll || !guideRef.current) return
 
         const timeoutId = window.setTimeout(() => {
             guideRef.current?.scrollIntoView({
                 behavior: 'smooth',
                 block: 'start'
             })
-        }, 150)
+        }, alwaysVisible ? 0 : 150)
 
         return () => window.clearTimeout(timeoutId)
-    }, [isGuideVisible])
+    }, [alwaysVisible, isGuideVisible])
+
+    if (alwaysVisible) {
+        return (
+            <div ref={guideRef} className="mt-8 scroll-mt-4">
+                <GuideContent />
+            </div>
+        )
+    }
 
     return (
         <AnimatePresence>
@@ -35,12 +60,9 @@ export function GuideSection() {
                     transition={{ duration: 0.3 }}
                     className="overflow-hidden"
                 >
-                    <HowToPlay />
-                    <Features />
-                    <Tips />
-                    <Faq />
+                    <GuideContent />
                 </motion.div>
             )}
         </AnimatePresence>
     )
-} 
+}

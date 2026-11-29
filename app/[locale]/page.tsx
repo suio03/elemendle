@@ -9,7 +9,7 @@ export default function Home() {
             <main className="min-h-screen relative p-4">
                 <GameHeader />
                 <GameBoard />
-                <GuideSection />
+                <GuideSection alwaysVisible />
                 <Footer />
             </main>
         </GameGuideProvider>

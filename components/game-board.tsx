@@ -47,8 +47,10 @@ export default function GameBoard() {
 
     if (isLoading) {
         return (
-            <div className="flex min-h-[50vh] items-center justify-center" role="status">
-                <div className="animate-pulse text-[#C8E6EC] motion-reduce:animate-none">{t('loading')}</div>
+            <div className="mx-auto flex min-h-[50vh] w-full max-w-xl flex-col items-center justify-center px-4 text-center">
+                <h2 className="text-lg font-semibold text-white sm:text-xl">{t('title')}</h2>
+                <p className="mt-1 text-sm leading-relaxed text-slate-300">{t('goal')}</p>
+                <div className="mt-6 animate-pulse text-[#C8E6EC] motion-reduce:animate-none" role="status">{t('loading')}</div>
             </div>
         )
     }
