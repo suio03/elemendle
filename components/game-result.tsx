@@ -13,6 +13,7 @@ import { Button } from '@/components/ui/button'
 import { Link } from '@/i18n/routing'
 import PracticeDifficultyPicker from '@/components/practice-difficulty-picker'
 import { getShareGrid } from '@/lib/game-rules'
+import XmasdlePromo from '@/components/xmasdle-promo'
 import { trackEvent } from '@/lib/analytics'
 import { isMastered } from '@/lib/progression'
 import type { Element, ElementCategory, ElementGuessResult, GameMode } from '@/types/element'
@@ -248,6 +249,7 @@ export default function GameResult({
                             {t('next-element', { countdown })}
                         </p>
                     ) : null}
+                    <XmasdlePromo slot="result" />
                 </div>
             </div>
         </section>

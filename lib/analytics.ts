@@ -86,6 +86,10 @@ interface AnalyticsEvents {
     collection_opened: {
         discoveredCount: number
     }
+    promo_clicked: {
+        target: 'xmasdle'
+        slot: 'top' | 'result'
+    }
 }
 
 type PlausibleOptions = { props: Record<string, string | number | boolean | undefined> }
