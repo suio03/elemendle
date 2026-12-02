@@ -1,7 +1,7 @@
 import GameHeader from '@/components/game-header'
 import GameBoard from '@/components/game-board'
 import Footer from '@/components/footer'
-import XmasdlePromo from '@/components/xmasdle-promo'
+import AdventSquadPromo from '@/components/adventsquad-promo'
 import { GameGuideProvider } from '@/contexts/game-guide-context'
 import { GuideSection } from '@/components/guide-section'
 export default function Home() {
@@ -9,7 +9,7 @@ export default function Home() {
         <GameGuideProvider>
             <main className="min-h-screen relative p-4">
                 <GameHeader />
-                <XmasdlePromo slot="top" />
+                <AdventSquadPromo slot="top" />
                 <GameBoard />
                 <GuideSection alwaysVisible />
                 <Footer />

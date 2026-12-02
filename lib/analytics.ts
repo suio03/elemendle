@@ -87,7 +87,7 @@ interface AnalyticsEvents {
         discoveredCount: number
     }
     promo_clicked: {
-        target: 'xmasdle'
+        target: 'adventsquad'
         slot: 'top' | 'result'
     }
 }
