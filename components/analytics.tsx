@@ -81,7 +81,6 @@ const Analytics = () => {
                 id="plausible-analytics"
                 defer
                 data-domain="elemendle.com"
-                data-mirror="https://actone.app/api/event"
                 src={plausibleScriptUrl}
                 strategy="afterInteractive"
             />
