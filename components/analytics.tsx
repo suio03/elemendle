@@ -7,7 +7,7 @@ import { trackPageView } from '@/lib/analytics'
 
 const measurementId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID || 'G-ZD8C67DLYH'
 const clarityId = process.env.NEXT_PUBLIC_CLARITY_ID || 'qfrwrld0of'
-const plausibleScriptUrl = process.env.NEXT_PUBLIC_PLAUSIBLE_SCRIPT_URL || 'https://actone.app/js/script.js'
+const plausibleScriptUrl = process.env.NEXT_PUBLIC_PLAUSIBLE_SCRIPT_URL || 'https://recount.tools/js/script.js'
 
 const Analytics = () => {
     const pathname = usePathname()
@@ -81,6 +81,7 @@ const Analytics = () => {
                 id="plausible-analytics"
                 defer
                 data-domain="elemendle.com"
+                data-mirror="https://actone.app/api/event"
                 src={plausibleScriptUrl}
                 strategy="afterInteractive"
             />
